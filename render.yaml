@@ -1,0 +1,20 @@
+databases:
+  - name: lab-asset-db
+    databaseName: labassets
+    user: labassets_user
+    plan: free
+
+services:
+  - type: web
+    name: lab-asset-tracker
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: lab-asset-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Overview · Lab Asset Tracker{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">OVERVIEW</p><h1>Equipment overview</h1><p class="muted">A current view of your laboratory inventory.</p></div>
+  <a class="button primary" href="{{ url_for('add_asset') }}">＋ Add equipment</a>
+</div>
+<section class="stats-grid">
+  <article class="stat-card"><span class="stat-label">Total equipment</span><strong>{{ total }}</strong><span class="stat-note">Registered records</span></article>
+  <article class="stat-card"><span class="stat-label">Maintenance due</span><strong>{{ due }}</strong><span class="stat-note">Due today or overdue</span></article>
+  <article class="stat-card"><span class="stat-label">Needs attention</span><strong>{{ poor }}</strong><span class="stat-note">Poor or damaged condition</span></article>
+</section>
+<section class="panel">
+  <div class="panel-heading"><div><h2>Recently added</h2><p class="muted">Latest equipment records</p></div><a class="text-link" href="{{ url_for('assets') }}">View all equipment →</a></div>
+  {% if recent %}
+  <div class="table-wrap"><table><thead><tr><th>Asset ID</th><th>Equipment</th><th>Laboratory</th><th>Condition</th><th>Next maintenance</th></tr></thead><tbody>
+  {% for a in recent %}<tr><td class="strong">{{ a.asset_id }}</td><td>{{ a.equipment_name }}</td><td>{{ a.laboratory_name }}</td><td><span class="pill {{ a.equipment_condition|lower }}">{{ a.equipment_condition }}</span></td><td>{{ a.next_maintenance_date.strftime('%d %b %Y') }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><h3>No equipment added yet</h3><p>Start by registering your first laboratory asset.</p><a class="button primary" href="{{ url_for('add_asset') }}">Add first equipment</a></div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Lab Asset Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  {% if session.get('user_id') %}
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-mark">L</span>
+      <span>Lab Asset Tracker</span>
+    </a>
+
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Overview</a>
+      <a href="{{ url_for('assets') }}">Equipment</a>
+      <a href="{{ url_for('maintenance') }}">Maintenance</a>
+      <a href="{{ url_for('export_csv') }}">CSV</a>
+      <a href="{{ url_for('export_json') }}">JSON</a>
+    </nav>
+
+    <div class="account">
+      <span>{{ session.get('username') }}</span>
+      <a class="signout" href="{{ url_for('logout') }}">Sign out</a>
+    </div>
+  </header>
+  {% endif %}
+
+  <main class="{% if session.get('user_id') %}page{% else %}auth-page{% endif %}">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    Laboratory Operations · Equipment Records
+  </footer>
+
+</body>
+</html>

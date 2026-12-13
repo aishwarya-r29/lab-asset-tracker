@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Create account · Lab Asset Tracker{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div class="auth-brand"><span class="brand-mark large">L</span></div>
+  <p class="eyebrow">LABORATORY OPERATIONS</p>
+  <h1>Create account</h1>
+  <p class="muted">Create a sign-in to access the shared equipment inventory.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+  {% endwith %}
+  <form method="post" class="form-stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username<input name="username" minlength="3" maxlength="40" required autocomplete="username" placeholder="Choose a username"></label>
+    <label>Password<input type="password" name="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"></label>
+    <label>Confirm password<input type="password" name="confirm_password" minlength="8" required autocomplete="new-password" placeholder="Enter password again"></label>
+    <button class="button primary full" type="submit">Create account</button>
+  </form>
+  <p class="auth-bottom">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+</div>
+{% endblock %}

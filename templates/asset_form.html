@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} · Lab Asset Tracker{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">EQUIPMENT REGISTER</p><h1>{{ page_title }}</h1><p class="muted">Complete all ten fields. Records are checked before they are saved.</p></div>
+  <a class="button quiet" href="{{ url_for('assets') }}">← Back to equipment</a>
+</div>
+<section class="panel form-panel">
+  {% set a = asset %}
+  <form method="post" class="asset-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="form-grid">
+      <label>Asset ID <span>*</span><input name="asset_id" required maxlength="30" value="{{ request.form.get('asset_id', a.asset_id if a else '') }}" placeholder="e.g. LAB-001"></label>
+      <label>Equipment name <span>*</span><input name="equipment_name" required minlength="2" maxlength="100" value="{{ request.form.get('equipment_name', a.equipment_name if a else '') }}" placeholder="e.g. Digital Oscilloscope"></label>
+      <label>Category <span>*</span><select name="category" required><option value="">Select category</option>{% for c in ['Electronics','Computer','Mechanical','Electrical','Chemical','Other'] %}<option value="{{ c }}" {% if request.form.get('category', a.category if a else '')==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+      <label>Manufacturer <span>*</span><input name="manufacturer" required maxlength="80" value="{{ request.form.get('manufacturer', a.manufacturer if a else '') }}" placeholder="e.g. Keysight"></label>
+      <label>Serial number <span>*</span><input name="serial_number" required maxlength="80" value="{{ request.form.get('serial_number', a.serial_number if a else '') }}" placeholder="Manufacturer serial number"></label>
+      <label>Laboratory name <span>*</span><input name="laboratory_name" required maxlength="80" value="{{ request.form.get('laboratory_name', a.laboratory_name if a else '') }}" placeholder="e.g. Electronics Lab"></label>
+      <label>Purchase date <span>*</span><input type="date" name="purchase_date" required max="{{ today }}" value="{{ request.form.get('purchase_date', a.purchase_date.isoformat() if a else '') }}"></label>
+      <label>Purchase cost (₹) <span>*</span><input type="number" name="purchase_cost" required min="0.01" step="0.01" value="{{ request.form.get('purchase_cost', a.purchase_cost if a else '') }}" placeholder="e.g. 25000"></label>
+      <label>Equipment condition <span>*</span><select name="equipment_condition" required><option value="">Select condition</option>{% for c in ['Good','Fair','Poor','Damaged'] %}<option value="{{ c }}" {% if request.form.get('equipment_condition', a.equipment_condition if a else '')==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+      <label>Next maintenance date <span>*</span><input type="date" name="next_maintenance_date" required value="{{ request.form.get('next_maintenance_date', a.next_maintenance_date.isoformat() if a else '') }}"></label>
+    </div>
+    <div class="form-note">* Required fields. Asset ID and serial number must both be unique across the shared inventory.</div>
+    <div class="form-actions"><a class="button quiet" href="{{ url_for('assets') }}">Cancel</a><button class="button primary" type="submit">Save equipment</button></div>
+  </form>
+</section>
+{% endblock %}
